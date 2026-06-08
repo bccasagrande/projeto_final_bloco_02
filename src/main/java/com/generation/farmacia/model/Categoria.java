@@ -1,5 +1,6 @@
 package com.generation.farmacia.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -21,7 +22,10 @@ public class Categoria {
     @Size(min = 3, max = 255, message = "A descrição deve ter entre 3 e 255 caracteres")
     private String descricao;
 
-    // Getters e Setters
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "categoria", cascade = CascadeType.REMOVE)
+    @JsonIgnoreProperties("categoria")
+    private List<Produto> produto;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
@@ -30,4 +34,7 @@ public class Categoria {
 
     public String getDescricao() { return descricao; }
     public void setDescricao(String descricao) { this.descricao = descricao; }
+
+    public List<Produto> getProduto() { return produto; }
+    public void setProduto(List<Produto> produto) { this.produto = produto; }
 }

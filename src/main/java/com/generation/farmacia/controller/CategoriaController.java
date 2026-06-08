@@ -20,13 +20,11 @@ public class CategoriaController {
     @Autowired
     private CategoriaRepository categoriaRepository;
 
-    // 1. GET - Listar todas
     @GetMapping
     public ResponseEntity<List<Categoria>> getAll() {
         return ResponseEntity.ok(categoriaRepository.findAll());
     }
 
-    // 2. GET - Buscar por ID
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> getById(@PathVariable Long id) {
         return categoriaRepository.findById(id)
@@ -34,20 +32,17 @@ public class CategoriaController {
             .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    // 3. GET - Buscar por nome
     @GetMapping("/nome/{nome}")
     public ResponseEntity<List<Categoria>> getByNome(@PathVariable String nome) {
         return ResponseEntity.ok(categoriaRepository.findAllByNomeContainingIgnoreCase(nome));
     }
 
-    // 4. POST - Criar categoria
     @PostMapping
     public ResponseEntity<Categoria> post(@Valid @RequestBody Categoria categoria) {
         return ResponseEntity.status(HttpStatus.CREATED)
             .body(categoriaRepository.save(categoria));
     }
 
-    // 5. PUT - Atualizar categoria
     @PutMapping
     public ResponseEntity<Categoria> put(@Valid @RequestBody Categoria categoria) {
         return categoriaRepository.findById(categoria.getId())
@@ -55,7 +50,6 @@ public class CategoriaController {
             .orElse(ResponseEntity.status(HttpStatus.NOT_FOUND).build());
     }
 
-    // 6. DELETE - Deletar categoria
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
